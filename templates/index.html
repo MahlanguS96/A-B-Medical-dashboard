@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>A&B Medical Practitioners</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <h2>A&B MEDICAL</h2>
+
+    <ul>
+        <li>Dashboard</li>
+        <li>Patients</li>
+        <li>Appointments</li>
+        <li>Billing</li>
+        <li>Analytics</li>
+    </ul>
+
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>Healthcare Executive Dashboard</h1>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Revenue</h3>
+            <h1>R {{ "{:,.0f}".format(revenue) }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Patients</h3>
+            <h1>{{ patients }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Appointments</h3>
+            <h1>{{ appointments }}</h1>
+        </div>
+
+        <div class="card">
+            <h3>Completed</h3>
+            <h1>{{ completed }}</h1>
+        </div>
+
+    </div>
+
+    <div class="charts">
+
+        <div class="chart-box">
+            <h2>Monthly Revenue</h2>
+
+            <canvas id="revenueChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h2>Appointment Status</h2>
+
+            <canvas id="statusChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const months = JSON.parse('{{ months | tojson }}');
+
+const revenues = JSON.parse('{{ revenues | tojson }}');
+
+const statusLabels = JSON.parse('{{ status_labels | tojson }}');
+
+const statusValues = JSON.parse('{{ status_values | tojson }}');
+
+
+// REVENUE CHART
+new Chart(
+    document.getElementById('revenueChart'),
+
+    {
+        type: 'line',
+
+        data: {
+
+            labels: months,
+
+            datasets: [{
+
+                label: 'Revenue',
+
+                data: revenues,
+
+                borderWidth: 3,
+
+                tension: 0.4
+            }]
+        }
+    }
+);
+
+
+// STATUS CHART
+new Chart(
+    document.getElementById('statusChart'),
+
+    {
+        type: 'doughnut',
+
+        data: {
+
+            labels: statusLabels,
+
+            datasets: [{
+
+                data: statusValues
+            }]
+        }
+    }
+);
+
+</script>
+
+</body>
+</html>
