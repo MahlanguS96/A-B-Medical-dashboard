@@ -57,10 +57,46 @@
             <h3>Completed</h3>
             <h1>{{ completed }}</h1>
         </div>
+    <div class="alerts-container">
+
+    <h2>Operational Alerts</h2>
+
+    {% for alert in alerts %}
+
+        <div class="alert-card {{ alert.type }}">
+
+            {{ alert.message }}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+    </div>
+    <div class="health-section">
+
+    <div class="health-card">
+
+        <h2>Business Health Score</h2>
+
+        <h1>{{ health_score }}/100</h1>
+
+        <p>{{ health_status }}</p>
 
     </div>
 
-    <div class="charts">
+    <div class="risk-card">
+
+        <h2>Billing Risk Level</h2>
+
+        <h1>{{ billing_risk }}</h1>
+
+    </div>
+
+</div> 
+
+        <div class="charts">
 
         <div class="chart-box">
             <h2>Monthly Revenue</h2>
